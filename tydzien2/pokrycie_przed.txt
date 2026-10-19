@@ -1,0 +1,20 @@
+Pomiar pokrycia PRZED uzupelnieniem testow
+Narzedzie: pytest 9.1.1 + pytest-cov 7.1.0 + coverage.py 7.16.2
+Komenda (z katalogu glownego): python -m pytest tydzien2 --cov=zespol_F --cov-branch --cov-config=tydzien2/.coveragerc --cov-report=term-missing --cov-report=html:tydzien2/htmlcov
+Testy: 14 passed
+
+Modul zespol_F.py:
+  instrukcje: 297 stmt, 147 miss -> ~50.51% linii (z galeziami razem Cover 45.80%)
+  galezie:    96, BrPart 12
+  Cover (stmt+branch): 45.80%
+
+Wybrane metody (raport tydzien2/htmlcov/function_index.html):
+  BankSystem.wplac:   instrukcje 100.00%, galezie 100.00%
+  BankSystem.wyplac:  instrukcje 100.00%, galezie 100.00%
+  BankSystem.przelew: instrukcje 85.71% (18/21), galezie 75.00% (9/12)
+
+Niepokryte w wybranych metodach / ich helperach:
+  przelew: linie 343 (limit systemowy), 353 (przelew na to samo konto), 361 (dzienny limit wychodzacych)
+  _kwota_decimal: 187-188 (nieparsowalna kwota), 191 (kwota nieskonczona)
+  _suma_dzisiejszych_wyplat: 261-269 (petla po historii, typy przelew_wychodzacy / przelew_zewnetrzny)
+  dodaj_wpis: galez z jawna data_operacji (151->154)

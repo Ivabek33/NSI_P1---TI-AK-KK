@@ -1,0 +1,13 @@
+[run]
+branch = True
+source = zespol_F
+omit =
+    */tydzien2/*
+    */test_*.py
+
+[report]
+exclude_lines =
+    if __name__ == .__main__.:
+    pragma: no cover
+show_missing = True
+precision = 2

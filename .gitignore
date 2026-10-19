@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+tydzien2/.coverage
+tydzien2/htmlcov/
+tydzien2/.pytest_cache/

@@ -1,0 +1,17 @@
+Pomiar pokrycia PO uzupelnieniu testow
+Narzedzie: pytest 9.1.1 + pytest-cov 7.1.0 + coverage.py 7.16.2
+Komenda (z katalogu glownego): python -m pytest tydzien2 --cov=zespol_F --cov-branch --cov-config=tydzien2/.coveragerc --cov-report=term-missing --cov-report=html:tydzien2/htmlcov
+Testy: 26 passed
+
+Modul zespol_F.py:
+  Cover (stmt+branch): 49.87%
+  Missing: 103-114, 117-130, 176, 200, 223, 228, 233, 252-254,
+           384-419, 423-435, 443-480, 494-548, 562, 573-836, 857-922
+
+Wybrane metody (raport tydzien2/htmlcov/function_index.html):
+  BankSystem.wplac:                    instrukcje 100.00%, galezie 100.00%
+  BankSystem.wyplac:                   instrukcje 100.00%, galezie 100.00%
+  BankSystem.przelew:                  instrukcje 100.00%, galezie 100.00%
+  BankSystem._kwota_decimal:           instrukcje 100.00%, galezie 100.00%
+  BankSystem._suma_dzisiejszych_wyplat: instrukcje 100.00%, galezie 100.00%
+  BankSystem._pobierz_konto:           instrukcje 100.00%, galezie 100.00%
