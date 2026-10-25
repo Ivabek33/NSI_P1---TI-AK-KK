@@ -1,0 +1,31 @@
+[
+  {
+    "timestamp": "2026-10-25T14:41:41.840025+00:00",
+    "score": 23.96,
+    "by_file": {
+      "C:\\Users\\kacpe\\source\\repos\\NSI_P1---TI-AK-KK\\zespol_F.py": 23.96
+    },
+    "by_operator": {
+      "return": {
+        "total": 19,
+        "survived": 8
+      },
+      "arithmetic": {
+        "total": 26,
+        "survived": 21
+      },
+      "comparison": {
+        "total": 71,
+        "survived": 53
+      },
+      "boundary": {
+        "total": 40,
+        "survived": 32
+      },
+      "boolean": {
+        "total": 61,
+        "survived": 51
+      }
+    }
+  }
+]
