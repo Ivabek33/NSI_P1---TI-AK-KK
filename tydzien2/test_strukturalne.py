@@ -22,8 +22,10 @@ from zespol_F import (
     BankSystem,
     KontoNieIstnieje,
     KontoZablokowane,
+    ZewnetrznyProcesor,
     poprawny_numer,
 )
+
 
 
 NR_A = poprawny_numer("123456789")
@@ -245,3 +247,100 @@ def test_przelew_limit_po_wczesniejszym_przelewie(bank):
         bank.przelew(NR_A, NR_B, Decimal("1500"))
     assert bank.konta[NR_A].saldo == Decimal("6000")
     assert bank.konta[NR_B].saldo == Decimal("4500")
+
+def test_procesor_awarii_zero():
+    proc = ZewnetrznyProcesor(
+        prawdopodobienstwo_awarii=0
+    )
+
+    assert proc.prawdopodobienstwo_awarii == 0
+
+
+def test_procesor_awarii_jeden():
+    proc = ZewnetrznyProcesor(
+        prawdopodobienstwo_awarii=1
+    )
+
+    assert proc.prawdopodobienstwo_awarii == 1
+
+
+def test_procesor_awarii_ponizej_zera():
+    with pytest.raises(ValueError):
+        ZewnetrznyProcesor(
+            prawdopodobienstwo_awarii=-0.01
+        )
+
+
+def test_procesor_awarii_powyzej_jednego():
+    with pytest.raises(ValueError):
+        ZewnetrznyProcesor(
+            prawdopodobienstwo_awarii=1.01
+        )
+
+
+def test_wyplata_dokladnie_calego_salda():
+    bank = BankSystem()
+
+    numer = poprawny_numer("123456789")
+
+    bank.utworz_konto(
+        numer,
+        "Jan Kowalski",
+        Decimal("100")
+    )
+
+    saldo = bank.wyplac(
+        numer,
+        Decimal("100")
+    )
+
+    assert saldo == Decimal("0")
+    assert bank.konta[numer].saldo == Decimal("0")
+
+
+def test_przelew_dokladnie_dzienny_limit():
+    bank = BankSystem()
+
+    nr1 = poprawny_numer("111111111")
+    nr2 = poprawny_numer("222222222")
+
+    bank.utworz_konto(
+        nr1,
+        "Klient A",
+        Decimal("10000")
+    )
+
+    bank.utworz_konto(
+        nr2,
+        "Klient B",
+        Decimal("0")
+    )
+
+    bank.przelew(
+        nr1,
+        nr2,
+        Decimal("5000")
+    )
+
+    assert bank.konta[nr1].saldo == Decimal("5000")
+    assert bank.konta[nr2].saldo == Decimal("5000")
+
+
+def test_nalicz_odsetki_dla_zero_miesiecy():
+    bank = BankSystem()
+
+    numer = poprawny_numer("333333333")
+
+    bank.utworz_konto(
+        numer,
+        "Jan",
+        Decimal("1000")
+    )
+
+    saldo = bank.nalicz_odsetki(
+        numer,
+        Decimal("5"),
+        0
+    )
+
+    assert saldo == Decimal("1000")
