@@ -1,0 +1,25 @@
+name: Testy
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Instalacja narzedzi testowych
+        run: python -m pip install --upgrade pip -r requirements.txt
+
+      - name: Uruchomienie testow i pomiar pokrycia
+        run: python -m pytest -q --cov=zespol_F --cov-report=term-missing

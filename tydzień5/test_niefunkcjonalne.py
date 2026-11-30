@@ -25,7 +25,7 @@ def test_wspolbieznosci_wplaty():
     Wiele wątków wykonuje operację równocześnie na tym samym koncie.
     """
     bank = BankSystem()
-    nr_konta = poprawny_numer("1234567895")
+    nr_konta = poprawny_numer("123456789")
     bank.utworz_konto(nr_konta, "Konto Współbieżne", Decimal("0"))
 
     liczba_watkow = 100
