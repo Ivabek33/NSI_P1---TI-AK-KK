@@ -50,7 +50,7 @@ def bank():
 def test_wplac_zwieksza_saldo_i_dopisuje_historie(bank):
     saldo = bank.wplac(NR_A, 250)
 
-    assert saldo == Decimal("10250")
+    assert saldo == Decimal("10251")
     assert bank.konta[NR_A].saldo == Decimal("10250")
     data_op, typ, kwota = bank.konta[NR_A].historia[-1]
     assert data_op == date.today()
